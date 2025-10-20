@@ -1,181 +1,121 @@
-<!doctype html>
-<html lang="vi">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Women's Day</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --accent: #fff;
-      --overlay: rgba(0, 0, 0, 0.45);
-      --hero-image: url('https://www.therandomvibez.com/wp-content/uploads/2020/02/Womens-Day-Memes-For-Facebook.jpg');
-      --glow-color: #fff3b0;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      font-family: 'Inter', sans-serif;
-      color: var(--accent);
-      background: #000;
+      margin: 0;
+      background: url('https://lorneanderson.com/wp-content/uploads/2021/03/funny-womens-day-memes-400x298-1.jpg') no-repeat center center/cover;
+      font-family: 'Playfair Display', serif;
       overflow: hidden;
+      background-size: contain;  /* hiển thị toàn bộ ảnh, không bị cắt */
+        background-color: black;
     }
 
-    .hero {
-      position: relative;
-      min-height: 100vh;
+    /* --- nội dung chính --- */
+    .hero-content {
+      height: 100vh;
+      width: 100%;
       display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      text-align: center;
-      padding-left: clamp(3rem, 8vw, 6rem);
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: var(--hero-image);
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
-      z-index: 0;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding-left: 10%;
+      background: rgba(0, 0, 0, 0.3);
       transition: filter 0.8s ease;
     }
 
-    .hero.blur::before {
-      filter: blur(8px) brightness(0.5);
-    }
-
-    .overlay {
-      position: absolute;
-      inset: 0;
-      background: var(--overlay);
-      z-index: 1;
-    }
-
-    .content {
-        position:relative;
-        z-index:2;
-        padding:3rem 1.5rem;
-        max-width:800px;
-        text-align: center;
+    .hero-content.blur {
+      filter: blur(8px);
     }
 
     h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.5rem, 7vw, 6rem);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-bottom: 0.5rem;
+      font-size: 70px;
+      color: white;
+      margin-bottom: 10px;
     }
 
-    .subtitle {
-      font-size: 1.1rem;
-      opacity: 0.9;
-      margin-bottom: 1.5rem;
+    p {
+      color: white;
+      margin-bottom: 30px;
+      font-style: italic;
+      font-size: 30px;
     }
 
-    .btn {
-      display: inline-block;
-      padding: 0.8rem 1.4rem;
-      border: 2px solid rgba(255, 255, 255, 0.85);
+    button {
       background: transparent;
-      color: var(--accent);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1px;
+      color: white;
+      border: 1px solid white;
+      padding: 10px 25px;
+      font-size: 16px;
       cursor: pointer;
-      border-radius: 6px;
-      transition: all 0.2s ease;
+      transition: 0.3s;
     }
 
-    .btn:hover {
-      background: rgba(255, 255, 255, 0.1);
-      transform: translateY(-2px);
+    button:hover {
+      background: white;
+      color: black;
     }
 
-    /* Lời chúc */
-    .message-container {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 3;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.5s ease;
-    }
-
-    .message-container.show {
-      opacity: 1;
-      animation: glow 3s ease-in-out;
-    }
-
+    /* --- phần lời chúc --- */
     .message {
-      font-size: 1.8rem;
-      font-weight: 600;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff7d1;
+      font-size: 40px;
       text-align: center;
-      color: var(--glow-color);
-      text-shadow: 0 0 10px var(--glow-color),
-                   0 0 20px var(--glow-color),
-                   0 0 30px var(--glow-color);
-      animation: shimmer 3s ease-in-out infinite alternate;
+      opacity: 0;
+      transition: opacity 2s ease;
+      text-shadow: 0 0 20px #f8e4b7, 0 0 40px #f3d87b;
     }
 
-    @keyframes shimmer {
-      0% { text-shadow: 0 0 6px var(--glow-color), 0 0 12px var(--glow-color); opacity: 0.7; }
-      100% { text-shadow: 0 0 20px var(--glow-color), 0 0 40px var(--glow-color); opacity: 1; }
+    .message.show {
+      opacity: 1;
+      animation: glowFade 8s ease forwards;
     }
 
-    @keyframes glow {
-      0% { opacity: 0; transform: scale(0.95); }
-      100% { opacity: 1; transform: scale(1); }
+    @keyframes glowFade {
+      0% { opacity: 0; text-shadow: 0 0 10px #f3d87b; }
+      20% { opacity: 1; text-shadow: 0 0 25px #f8e4b7, 0 0 45px #f3d87b; }
+      80% { opacity: 1; text-shadow: 0 0 30px #f8e4b7, 0 0 50px #f3d87b; }
+      100% { opacity: 0; text-shadow: none; }
     }
   </style>
 </head>
 <body>
-  <section class="hero" id="hero">
-    <div class="overlay"></div>
-    <div class="content">
-      <h1>HAPPY WOMEN'S DAY</h1>
-      <p class="subtitle">Phụ nữ không cần hoàn hảo — chỉ cần biết mình xứng đáng iu iuuu</p>
-      <button class="btn" id="get-started">BẤM VÀO ĐÂY ĐỂ NHẬN LỜI CHÚC NHA MẤY CƯNGG</button>
-    </div>
+  <div class="hero-content" id="hero">
+    <h1>HAPPY WOMEN'S DAY</h1>
+    <p>Phụ nữ không cần hoàn hảo — chỉ cần biết mình xứng đáng.</p>
+    <button onclick="showMessage()">BẤM VÀO ĐÂY ĐỂ NHẬN LỜI CHÚC NHENNNNN</button>
+  </div>
 
-    <div class="message-container" id="message-container">
-      <p class="message" id="message"></p>
-    </div>
-  </section>
+  <div class="message" id="message"></div>
 
   <script>
     const messages = [
-      'CHÚC CON VỢ BÊN KIA MÀN HÌNH MÃI ĐẸP MÃI KEO NHÉ.',
-      'TÌNH THÌ CÓ THỂ THIẾU NHƯNG TIỀN THÌ KHÔNG NHEN',
-      'OMG CHỈ ĐẸP VCLLLL '
+      'CHÚC CON VỢ BÊN KIA MÀN HÌNH MÃI ĐẸP MÃI KEO NHÉ.', 
+      'CHÚC NGƯỜI ĐẸP TÌNH VỚI TIỀN ĐI LIỀN VỚI NHAU NHAAA', 
+      'OMG CHỈ ĐẸP VCLLLL CHÚC NGƯỜI ẤY NGỦ NGON VÀ MÃI ĐẸP NHƯ VẬY NHÉEEEEE.'
     ];
 
-    const btn = document.getElementById('get-started');
-    const hero = document.getElementById('hero');
-    const msgContainer = document.getElementById('message-container');
-    const msg = document.getElementById('message');
-
-    btn.addEventListener('click', () => {
+    function showMessage() {
+      const hero = document.getElementById('hero');
+      const messageBox = document.getElementById('message');
       const randomMessage = messages[Math.floor(Math.random() * messages.length)];
-      msg.textContent = randomMessage;
 
       hero.classList.add('blur');
-      msgContainer.classList.add('show');
+      messageBox.textContent = randomMessage;
+      messageBox.classList.add('show');
 
       setTimeout(() => {
         hero.classList.remove('blur');
-        msgContainer.classList.remove('show');
-      }, 8000); // 8s
-    });
+        messageBox.classList.remove('show');
+      }, 8000);
+    }
   </script>
 </body>
 </html>
